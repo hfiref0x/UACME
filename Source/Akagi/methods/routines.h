@@ -4,9 +4,9 @@
 *
 *  TITLE:       ROUTINES.H
 *
-*  VERSION:     3.71
+*  VERSION:     3.72
 *
-*  DATE:        23 Jul 2026
+*  DATE:        14 Dec 2026
 *
 *  Prototypes of methods for UAC bypass methods table.
 *
@@ -126,6 +126,10 @@ NTSTATUS ucmJunctionMethod(
     _In_ DWORD ProxyDllSize);
 
 NTSTATUS ucmMsdtMethod(
+    _In_ PVOID ProxyDll,
+    _In_ DWORD ProxyDllSize);
+
+NTSTATUS ucmMsdtAudioMethod(
     _In_ PVOID ProxyDll,
     _In_ DWORD ProxyDllSize);
 
