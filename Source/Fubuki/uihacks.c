@@ -4,9 +4,9 @@
 *
 *  TITLE:       UIHACKS.C
 *
-*  VERSION:     3.71
+*  VERSION:     3.72
 *
-*  DATE:        23 Jul 2026
+*  DATE:        13 Dec 2026
 *
 * THIS CODE AND INFORMATION IS PROVIDED "AS IS" WITHOUT WARRANTY OF
 * ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED
@@ -38,6 +38,86 @@ VOID ucmxSendInput(
 #else
 #define ucmxSendInput SendInput
 #endif
+
+/*
+* ucmxMsdtWizardEnumProc
+*
+* Purpose:
+*
+* EnumWindows callback used to hide or close msdt.exe troubleshooting
+* wizard window.
+*
+*/
+BOOL CALLBACK ucmxMsdtWizardEnumProc(
+    _In_ HWND   hwnd,
+    _In_ LPARAM lParam
+)
+{
+    DWORD dwPid;
+    DWORD cchImageName;
+    HANDLE hProcess;
+    WCHAR szClassName[MAX_PATH + 1];
+    WCHAR szProcessName[MAX_PATH + 1];
+
+    dwPid = 0;
+    GetWindowThreadProcessId(hwnd, &dwPid);
+
+    if ((dwPid != 0) && (dwPid != GetCurrentProcessId())) {
+
+        RtlSecureZeroMemory(szClassName, sizeof(szClassName));
+        if (GetClassName(hwnd, (LPWSTR)szClassName, MAX_PATH)) {
+
+            if (_strcmpi(szClassName, TEXT("NativeHWNDHost")) == 0) {
+
+                hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, dwPid);
+                if (hProcess) {
+
+                    RtlSecureZeroMemory(szProcessName, sizeof(szProcessName));
+                    cchImageName = MAX_PATH;
+                    if (QueryFullProcessImageName(hProcess, 0,
+                        (LPWSTR)szProcessName, &cchImageName))
+                    {
+                        if (_strcmpi(_filename(szProcessName), MSDT_EXE) == 0) {
+
+                            switch (lParam) {
+
+                            case MSDT_WIZARD_HIDE:
+                                ShowWindowAsync(hwnd, SW_HIDE);
+                                break;
+
+                            case MSDT_WIZARD_CLOSE:
+                                PostMessage(hwnd, WM_CLOSE, 0, 0);
+                                break;
+
+                            default:
+                                break;
+                            }
+                        }
+                    }
+                    CloseHandle(hProcess);
+                }
+            }
+        }
+    }
+
+    return TRUE;
+}
+
+/*
+* ucmNotifyMsdtWizard
+*
+* Purpose:
+*
+* Hide (MSDT_WIZARD_HIDE) or close (MSDT_WIZARD_CLOSE) the MSDT
+* troubleshooting wizard window.
+*
+*/
+VOID ucmNotifyMsdtWizard(
+    _In_ ULONG Action
+)
+{
+    EnumWindows(ucmxMsdtWizardEnumProc, (LPARAM)Action);
+}
 
 /*
 * ucmxSendControlInput

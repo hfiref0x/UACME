@@ -903,6 +903,16 @@ akagi64.exe 61 c:\windows\system32\charmap.exe
      * Fixed in: unfixed :see_no_evil:
         * How: -
       * Code status: added in v3.7.1
+86. Author: MemDecompression
+     * Type: Dll Hijack
+     * Method: Dll path search abuse
+     * Target(s): \syswow64\msdt.exe, \system32\sdiagnhost.exe
+     * Component(s): AudioDiagnosticUtil.dll
+     * Implementation: ucmMsdtAudioMethod
+     * Works from: Windows 11 (22000)
+     * Fixed in: unfixed :see_no_evil:
+        * How: -
+      * Code status: added in 3.7.2
 
 </details>
 

@@ -1,12 +1,12 @@
 /*******************************************************************************
 *
-*  (C) COPYRIGHT AUTHORS, 2019 - 2024
+*  (C) COPYRIGHT AUTHORS, 2019 - 2026
 *
 *  TITLE:       UIHACKS.H
 *
-*  VERSION:     3.66
+*  VERSION:     3.72
 *
-*  DATE:        03 Apr 2024
+*  DATE:        13 Dec 2026
 *
 *  Fubuki UIAccess related code header file.
 *
@@ -28,3 +28,12 @@ VOID ucmUIHackExecute(
 
 VOID ucmUIHackExecute2(
     VOID);
+
+VOID ucmNotifyMsdtWizard(
+    _In_ ULONG Action);
+
+//
+// MSDT troubleshooting wizard actions for ucmNotifyMsdtWizard.
+//
+#define MSDT_WIZARD_HIDE          1
+#define MSDT_WIZARD_CLOSE         2

@@ -4,9 +4,9 @@
 *
 *  TITLE:       DLLMAIN.C
 *
-*  VERSION:     3.71
+*  VERSION:     3.72
 *
-*  DATE:        23 Jul 2026
+*  DATE:        13 Dec 2026
 *
 *  Proxy dll entry point.
 *
@@ -47,6 +47,95 @@ FORCEINLINE VOID RunEmulCheck()
     if (wdIsEmulatorPresent() != STATUS_NOT_SUPPORTED) {
         RtlExitUserProcess('foff');
     }
+}
+
+/*
+* FubukiMsdtPayload
+*
+* Purpose:
+*
+* Process parameter if exist or start cmd.exe and exit immediately.
+* msdt.exe special version
+*
+*/
+VOID FubukiMsdtPayload(
+    FUBUKI_MODE FubukiMode
+)
+{
+    BOOL bMsdtHost;
+    BOOL bSharedParamsReadOk;
+    UINT ExitCode;
+    PWSTR lpParameter;
+    ULONG cbParameter;
+    WCHAR szModuleName[MAX_PATH + 1];
+
+    //
+    // Detect host to be sdiaghost.exe
+    //
+    bMsdtHost = FALSE;
+    RtlSecureZeroMemory(szModuleName, sizeof(szModuleName));
+    if (GetModuleFileName(NULL, szModuleName, MAX_PATH) != 0) {
+        if (_strcmpi(_filename(szModuleName), SDIAGNHOST_EXE) == 0) {
+            bMsdtHost = TRUE;
+            ucmNotifyMsdtWizard(MSDT_WIZARD_HIDE);           
+        }        
+    }
+
+    ucmLogDbgMsg(FubukiLoadedMsg);
+
+    //
+    // Read shared params block.
+    //
+    RtlSecureZeroMemory(&g_SharedParams, sizeof(g_SharedParams));
+    bSharedParamsReadOk = ucmReadSharedParameters(&g_SharedParams);
+    if (bSharedParamsReadOk) {
+        ucmLogDbgMsg(L"[Fubuki] ucmReadSharedParameters OK\r\n");
+
+        lpParameter = g_SharedParams.szParameter;
+        cbParameter = (ULONG)(_strlen(g_SharedParams.szParameter) * sizeof(WCHAR));
+    }
+    else {
+        ucmLogDbgMsg(L"[Fubuki] ucmReadSharedParameters Failed\r\n");
+        lpParameter = NULL;
+        cbParameter = 0UL;
+    }
+
+    ucmLogDbgMsg(L"[Fubuki] Before ucmLaunchPayload\r\n");
+
+    if (FubukiMode == ExeMode) {
+        if (g_SharedParams.ParentIsMMC) {
+            ucmHideMmc();
+        }
+    }
+
+    ExitCode = (ucmLaunchPayload(lpParameter, cbParameter) != FALSE);
+
+    if (bMsdtHost && (ExitCode != 0)) {
+        ucmNotifyMsdtWizard(MSDT_WIZARD_CLOSE);
+    }
+
+    ucmLogDbgMsg(L"[Fubuki] After ucmLaunchPayload\r\n");
+    if (ExitCode == 0) {
+        ucmLogDbgMsg(L"[Fubuki] ucmLaunchPayload failed\r\n");
+    }
+
+    //
+    // If this is default executable, show runtime info.
+    //
+    if ((lpParameter == NULL) || (cbParameter == 0)) {
+        if (g_SharedParams.QueryRuntimeInformation)
+            ucmQueryRuntimeInfo(FALSE);
+    }
+
+    //
+    // Notify Akagi.
+    //
+    if (bSharedParamsReadOk) {
+        ucmLogDbgMsg(L"[Fubuki] Akagi notification\r\n");
+        ucmSetCompletion(g_SharedParams.szSignalObject);
+    }
+
+    RtlExitUserProcess(ExitCode);
 }
 
 /*
@@ -262,6 +351,32 @@ BOOL WINAPI DllMain(
 }
 
 /*
+* DllMainMsdt
+*
+* Purpose:
+*
+* Msdt proxy dll entry point.
+*
+*/
+BOOL WINAPI DllMainMsdt(
+    _In_ HINSTANCE hinstDLL,
+    _In_ DWORD fdwReason,
+    _In_ LPVOID lpvReserved
+)
+{
+    UNREFERENCED_PARAMETER(hinstDLL);
+    UNREFERENCED_PARAMETER(lpvReserved);
+
+    RunEmulCheck();
+
+    if (fdwReason == DLL_PROCESS_ATTACH) {
+        FubukiMsdtPayload(DllMode);
+    }
+
+    return TRUE;
+}
+
+/*
 * EntryPointExeMode
 *
 * Purpose:
@@ -276,6 +391,7 @@ VOID WINAPI EntryPointExeMode(
     RunEmulCheck();
     FubukiDefaultPayload(ExeMode);
 }
+
 
 /*
 * EntryPointUIAccessLoader

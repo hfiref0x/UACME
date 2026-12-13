@@ -4,9 +4,9 @@
 *
 *  TITLE:       UCMBASE.H
 *
-*  VERSION:     3.71
+*  VERSION:     3.72
 *
-*  DATE:        23 July 2026
+*  DATE:        14 Dec 2026
 *
 *  Base UACMe definitions.
 *
@@ -127,6 +127,7 @@ typedef enum _UCM_METHOD {
     UacMethodUnifiedConsent,    //+
     UacMethodTabTip,            //+
     UacMethodNarrator,          //+
+    UacMethodMsdtAudio,         //+
     UacMethodMax,
     UacMethodInvalid = 0xFFFF
 } UCM_METHOD;

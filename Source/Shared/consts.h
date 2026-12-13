@@ -4,9 +4,9 @@
 *
 *  TITLE:       CONSTS.H
 *
-*  VERSION:     3.71
+*  VERSION:     3.72
 *
-*  DATE:        21 Jul 2026
+*  DATE:        14 Dec 2026
 *
 *  Global consts definition file.
 *
@@ -29,8 +29,8 @@
 
 #define UCM_VERSION_MAJOR       3
 #define UCM_VERSION_MINOR       7
-#define UCM_VERSION_REVISION    1
-#define UCM_VERSION_BUILD       2607
+#define UCM_VERSION_REVISION    2
+#define UCM_VERSION_BUILD       2612
 
 #define SUPRUNPROCESS_TIMEOUT_DEFAULT 12000
 
@@ -123,6 +123,7 @@
 #define KAMIKAZE_MSC                    L"kmkze.msc"
 #define KAMIKAZE_LAUNCHER               L"readme.html"
 
+#define FUBIKI_ENTRYPOINT_MSDT          "MpUpdateStart"
 #define FUBUKI_EXT_ENTRYPOINT           "MpManagerOpen"
 #define FUBUKI_WND_HOOKPROC             "MpHandleClose"
 #define FUBUKI_EXE_ENTRYPOINT           "MpScanStart"
@@ -142,6 +143,7 @@
 #define ATFD_DLL                    L"ApplicationTargetedFeatureDatabase.dll"
 
 #define ATL_DLL                     L"ATL.dll"
+#define AUDIODEDIAGNOSTICUTIL_DLL   L"AudioDiagnosticUtil.dll"
 #define BLUETOOTHDIAGNOSTICUTIL_DLL L"BluetoothDiagnosticUtil.dll"
 #define COMCTL32_DLL                L"comctl32.dll"
 #define DISMCORE_DLL                L"dismcore.dll"
@@ -190,6 +192,7 @@
 #define PKGMGR_EXE                  L"pkgmgr.exe"
 #define QUICKASSIST_EXE             L"QuickAssist.exe"
 #define SDCLT_EXE                   L"sdclt.exe"
+#define SDIAGNHOST_EXE              L"sdiagnhost.exe"
 #define SLUI_EXE                    L"slui.exe"
 #define SYSTEMADMFLOWS_EXE          L"SystemSettingsAdminFlows.exe"
 #define TABTIP_EXE                  L"tabtip.exe"

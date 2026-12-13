@@ -20,6 +20,7 @@ MpThreatOpen                = EntryPointSxsConsent
 MpThreatEnumerate           = EntryPointR41N3RZUF477
 MpManagerStatusQuery        = pcaEntryPointLoader
 MpManagerStatusQueryEx      = pcaEntryPointDll
+MpUpdateStart               = DllMainMsdt
 
 ; MSCOREE.DLL
 ClrCreateManagedInstance    = DummyFunc
