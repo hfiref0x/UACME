@@ -623,7 +623,7 @@ akagi64.exe 61 c:\windows\system32\charmap.exe
      * Component(s): Attacker defined
      * Implementation: ucmEditionUpgradeManagerMethod
      * Works from: Windows 10 (14393)
-     * Fixed in: Windows 11 24H2/25H2 (26100/26200)
+     * Fixed in: Windows 11 24H2/25H2 eKB (26100/26200)
         * How: Current user environment variable %windir% ignored
       * Code status: removed starting from v3.7.0 :tractor:
 59. Author: James Forshaw
@@ -633,8 +633,8 @@ akagi64.exe 61 c:\windows\system32\charmap.exe
      * Component(s): Attacker defined
      * Implementation: ucmDebugObjectMethod
      * Works from: Windows 7 (7600)
-     * Fixed in: unfixed :see_no_evil:
-        * How: -
+     * Fixed in: Windows 11 24H2/26H2 eKB (26100/26300):
+        * How: Elevated launch from unelevated app strips DEBUG_PROCESS/DEBUG_ONLY_THIS_PROCESS ownership.
       * Code status: added in v3.2.3
 60. Author: Enigma0x3 derivative by WinNT/Glupteba
      * Type: Shell API
